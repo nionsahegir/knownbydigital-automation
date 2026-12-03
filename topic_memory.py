@@ -46,7 +46,7 @@ def load_topic_history() -> list:
     except Exception:
         return []
 
-def get_recent_topics(limit: int = 35) -> list:
+def get_recent_topics(limit: int = 90) -> list:
     history = load_topic_history()
     recent = history[-limit:] if len(history) > limit else history
     topics = []
