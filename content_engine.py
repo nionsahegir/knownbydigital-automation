@@ -161,7 +161,7 @@ def generate_daily_social_pack(target_niche: str = None) -> dict:
         target_niche = random.choice(BRAND["target_niches"])
 
     current_month_year = datetime.now().strftime('%B %Y')
-    recent_topics = get_recent_topics(limit=35)
+    recent_topics = get_recent_topics(limit=90)
     pillar = get_current_pillar()
 
     exclusion_text = "\n".join([f"- {t}" for t in recent_topics[:25]]) if recent_topics else "- None yet (Brand new cycle)."
