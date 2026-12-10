@@ -34,8 +34,10 @@ def get_today_theme(force_advance: bool = False) -> str:
     Uses calendar date anchor so rotation continues seamlessly even across
     ephemeral runners or stateless cloud containers.
     """
-    from datetime import date
-    today = date.today()
+    from datetime import date, timedelta
+    # Always use Bangladesh Standard Time (BST = UTC+6) so all 4 daily slots
+    # (00:30, 14:00, 18:30, 21:30 BST) share the exact same calendar day & theme.
+    today = (datetime.utcnow() + timedelta(hours=6)).date()
     today_str = today.strftime("%Y-%m-%d")
 
     # If force_advance is requested, use state file
