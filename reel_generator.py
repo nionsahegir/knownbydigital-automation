@@ -9,7 +9,7 @@ if sys.platform == "win32":
 def generate_faceless_reel(reel_data: dict, output_filename: str = "kbd_reel.mp4", theme: str = "dark"):
     """Generates continuous Canva-style animated motion graphic Reel in high-converting Stealth Dark SaaS mode with dedicated cover thumbnail."""
     # Dark mode provides maximum visual contrast for Instagram's 9:16 vertical player
-    return generate_canva_motion_reel(reel_data, output_filename=output_filename, theme="dark")
+    return generate_canva_motion_reel(reel_data, output_filename=output_filename, theme=theme)
 
 if __name__ == "__main__":
     print("Testing reel generator bridge...")
